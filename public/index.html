@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title> · warm cold emails to Indian founders</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 10 10%22%3E%3Ccircle cx=%225%22 cy=%225%22 r=%225%22 fill=%22%23d9481c%22/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="dot"></span>ColdBridge</div>
+    <nav>
+      <button data-view="profile" class="active"><span>1</span>Your profile</button>
+      <button data-view="matches"><span>2</span>People to reach</button>
+      <button data-view="pipeline"><span>3</span>Outreach tracker</button>
+    </nav>
+    <div class="sidebar-foot">
+      <div id="llmStatus" class="pill muted">checking model…</div>
+      <p>Test emails only ever go to <b>your own</b> inbox.</p>
+    </div>
+  </aside>
+
+  <main>
+    <!-- PROFILE -->
+    <section id="view-profile" class="view active">
+      <header><h1>Start with your CV</h1><p>Upload a PDF or paste your CV / LinkedIn text. We pull out the facts that make an intro feel warm.</p></header>
+      <div class="card">
+        <label class="drop" id="drop">
+          <input type="file" id="cvFile" accept=".pdf,.txt" hidden />
+          <b>Drop your CV here</b> or click to choose (PDF or TXT)
+          <span id="fileName" class="muted"></span>
+        </label>
+        <div class="or">or paste text</div>
+        <textarea id="cvText" rows="6" placeholder="Paste your CV or LinkedIn About + Experience here…"></textarea>
+        <div class="row end"><button class="primary" id="extractBtn">Extract facts</button></div>
+      </div>
+
+      <form id="profileForm" class="card hidden">
+        <div class="card-head"><h2>Check what we found</h2><span id="extractMethod" class="pill muted"></span></div>
+        <div class="grid2">
+          <label>Name<input name="name" /></label>
+          <label>Your email <small>(test sends go here)</small><input name="email" type="email" required /></label>
+          <label>City<input name="city" /></label>
+          <label>Role you want<input name="targetRole" placeholder="e.g. Backend SDE Intern" /></label>
+          <label>LinkedIn<input name="linkedin" /></label>
+          <label>GitHub<input name="github" /></label>
+        </div>
+        <label>Education <small>one per line: Institution | Degree | Field | Years</small><textarea name="education" rows="3"></textarea></label>
+        <label>Experience <small>one per line: Company | Role</small><textarea name="companies" rows="3"></textarea></label>
+        <label>Skills <small>comma separated</small><input name="skills" /></label>
+        <label>Interests / sectors <small>comma separated</small><input name="interests" /></label>
+        <div class="grid2">
+          <label>Preferred cities<input name="preferredCities" placeholder="Bengaluru, Remote" /></label>
+          <label>Preferred sectors<input name="preferredSectors" placeholder="fintech, devtools" /></label>
+        </div>
+        <div class="row end"><button class="primary" type="submit">Save &amp; find people →</button></div>
+      </form>
+    </section>
+
+    <!-- MATCHES -->
+    <section id="view-matches" class="view">
+      <header><h1>People worth reaching</h1><p>Founders at Indian startups, ranked by how warm an intro from you would be. Every score shows its reasons.</p></header>
+      <div class="filters">
+        <input id="q" placeholder="Search name or company" />
+        <select id="fCity"><option value="">All cities</option></select>
+        <select id="fSector"><option value="">All sectors</option></select>
+        <label class="row" style="margin:0;font-weight:400;white-space:nowrap"><input type="checkbox" id="fBest" checked style="width:auto;margin:0" /> Best contact per company</label>
+      </div>
+      <div id="matchList" class="list"></div>
+    </section>
+
+    <!-- PIPELINE -->
+    <section id="view-pipeline" class="view">
+      <header><h1>Outreach tracker</h1><p>Everyone you've shortlisted, drafted or contacted. Change a status from the card.</p></header>
+      <div id="board" class="board"></div>
+    </section>
+  </main>
+
+  <!-- PERSON DRAWER -->
+  <div id="drawerBg" class="drawer-bg hidden"></div>
+  <aside id="drawer" class="drawer hidden"></aside>
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+Sapna Jha
+Bangalore, India | sapna.test@example.com | +91 98765 43210
+linkedin.com/in/sapna-jha | github.com/sapnajha
+
+SUMMARY
+Backend developer who enjoys building APIs in Node.js and talking to users.
+
+EDUCATION
+Haldia Institute of Technology
+B.Tech, Electrical Engineering | 2022 - 2026
+
+EXPERIENCE
+Software Developer Intern, SuperLiving | Feb 2026 - Aug 2026
+- Built REST APIs in Node.js and Express with MongoDB; ran NPS feedback calls with users
+Web Developer Intern, Turnpike Analyst | 2025 - 2025
+- Built React dashboards
+
+SKILLS
+JavaScript, Node.js, Express, React, MongoDB, SQL, Git, AWS, HTML, CSS
+
+INTERESTS
+fintech, healthtech, devtools, customer support
