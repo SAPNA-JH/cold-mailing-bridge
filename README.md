@@ -69,11 +69,5 @@ test/                  node:test unit tests
 | POST | `/api/people/:id/test-send` | send to self only |
 | GET/PATCH | `/api/outreach[/:id]` | tracker |
 
-## Guardrails
 
-- No real founder is ever emailed. Test sends go to the profile owner only.
-- No API keys in the repo. All config is optional and lives in a git-ignored `.env`.
-- No scraping. The dataset is hand-curated from public company pages and press.
-- Email addresses are labelled as unverified guesses.
 
-See the Methodology Doc for data sourcing, email-finding costs, trade-offs and next steps.
